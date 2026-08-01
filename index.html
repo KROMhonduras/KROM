@@ -1788,7 +1788,7 @@
 
     <script>
         /* ========================================================
-           LÓGICA RUEDA 3D (A8 COMO VIDEO)
+           LÓGICA RUEDA 3D (A1-A7 IMÁGENES, A8 COMO VIDEO)
            ======================================================== */
         const wheel = document.getElementById('wheel');
         const totalCards = 8; 
@@ -1802,10 +1802,10 @@
                 card.className = 'card';
                 card.dataset.index = i;
 
-                // La tarjeta 8 (índice 7) utiliza elemento video llamado A8.mp4
+                // La tarjeta 8 (índice 7) utiliza elemento video llamado a8.mp4
                 if (i === 7) {
                     const video = document.createElement('video');
-                    video.src = `A${i + 1}.mp4`;
+                    video.src = `a${i + 1}.mp4`;
                     video.autoplay = true;
                     video.loop = true;
                     video.muted = true;
@@ -1813,7 +1813,7 @@
                     card.appendChild(video);
                 } else {
                     const img = document.createElement('img');
-                    img.src = `A${i + 1}.jpg`;
+                    img.src = `a${i + 1}.jpg`;
                     card.appendChild(img);
                 }
 
