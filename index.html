@@ -25,6 +25,7 @@
             --border-glow: rgba(181, 164, 237, 0.2);
             --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 
+            /* Variables Rueda 3D - Degradado Azul y Rosado de la página */
             --card-width: 135px;
             --card-height: 190px;
             --wheel-neon-bright: #93c5fd;
@@ -297,6 +298,7 @@
         .nav-links a:hover::after { width: 100%; }
         .nav-links a:hover { color: var(--color-rose); }
 
+        /* Hero Section */
         .hero-section {
             padding: 2rem 5%;
             max-width: 1400px;
@@ -305,7 +307,7 @@
 
         .hero-main-banner {
             position: relative;
-            height: 420px;
+            height: 520px;
             border-radius: 28px;
             overflow: hidden;
             border: 2px solid var(--border-glow);
@@ -342,7 +344,7 @@
         }
 
         .hero-logo-img {
-            max-width: 380px;
+            max-width: 250px;
             height: auto;
             margin-bottom: 1rem;
             filter: drop-shadow(0 0 15px rgba(181, 164, 237, 0.4));
@@ -355,21 +357,39 @@
             margin-bottom: 1.5rem;
         }
 
+        .hero-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--color-purple), var(--color-rose));
+            color: #060608;
+            padding: 0.9rem 2.2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(181, 164, 237, 0.25);
+            transition: var(--transition);
+        }
 
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(181, 164, 237, 0.4);
+        }
 
+        /* ========================================================
+           ESTILOS RUEDA 3D - TEXTOS MÁS PEGADOS
+           ======================================================== */
         .neon-wheel-section {
             width: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 1.5rem 0 3rem 0;
+            padding: 1.5rem 0 3rem 0; /* Padding superior reducido para acercar más los textos */
             background: radial-gradient(circle at center, rgba(147, 197, 253, 0.1) 0%, transparent 70%);
         }
 
         .wheel-header {
             text-align: center;
             z-index: 10;
-            margin-bottom: -20px;
+            margin-bottom: -20px; /* Margen negativo o reducido para solaparse/acercarse sutilmente al arco superior de la rueda */
         }
 
         .wheel-header h2 {
@@ -510,7 +530,7 @@
         }
 
         .wheel-controls {
-            margin: 1rem 0 3rem 0;
+            margin: 1rem 0 3rem 0; /* Margen superior reducido para pegar controles/rueda */
             display: flex;
             gap: 1rem;
             z-index: 20;
@@ -535,6 +555,7 @@
             color: #060608;
         }
 
+        /* Resto de Secciones */
         .container {
             max-width: 1400px;
             margin: 0 auto;
@@ -1212,6 +1233,7 @@
             .footer-bottom { flex-direction: column; text-align: center; }
             .nav-links { gap: 1.5rem; }
             
+            /* Ajuste responsivo de rueda */
             .wheel-stage { height: 380px; }
             .outer-glow-arc { width: 480px; height: 480px; bottom: -260px; }
             .wheel-track-thick { width: 430px; height: 430px; bottom: -240px; }
@@ -1265,6 +1287,7 @@
         </nav>
     </header>
 
+    <!-- SECCIÓN HERO: LOGO Y VIDEO -->
     <section class="hero-section" id="inicio">
         <div class="hero-main-banner">
             <video class="bg-video" autoplay loop muted playsinline>
@@ -1274,7 +1297,8 @@
             <div class="hero-content">
                 <img src="logo.png" alt="Logo KROM" class="hero-logo-img">
                 <p class="hero-subtitle">Elevando la estética y el rendimiento de tu setup al siguiente nivel.</p>
-                            </div>
+                <a href="#catalogo" class="hero-btn">EXPLORAR CATÁLOGO</a>
+            </div>
         </div>
     </section>
 
@@ -1379,6 +1403,7 @@
         </div>
     </section>
 
+    <!-- SECCIÓN RUEDA 3D - TEXTOS MÁS PEGADOS Y VIDEO EN A8 -->
     <section class="neon-wheel-section" id="tendencias">
         <div class="wheel-header">
             <h2>Tendencias en Diseños de Setups</h2>
@@ -1762,10 +1787,13 @@
     </footer>
 
     <script>
+        /* ========================================================
+           LÓGICA RUEDA 3D (A8 COMO VIDEO)
+           ======================================================== */
         const wheel = document.getElementById('wheel');
         const totalCards = 8; 
         const radius = 210; 
-        const angleStep = 45;
+        const angleStep = 45; // 360 / 8
         let currentIndex = 0;
 
         function createWheelCards() {
@@ -1774,9 +1802,10 @@
                 card.className = 'card';
                 card.dataset.index = i;
 
+                // La tarjeta 8 (índice 7) utiliza elemento video llamado A8.mp4
                 if (i === 7) {
                     const video = document.createElement('video');
-                    video.src = `a${i + 1}.mp4`;
+                    video.src = `A${i + 1}.mp4`;
                     video.autoplay = true;
                     video.loop = true;
                     video.muted = true;
@@ -1784,7 +1813,7 @@
                     card.appendChild(video);
                 } else {
                     const img = document.createElement('img');
-                    img.src = `a${i + 1}.jpg`;
+                    img.src = `A${i + 1}.jpg`;
                     card.appendChild(img);
                 }
 
@@ -1842,6 +1871,9 @@
 
         createWheelCards();
 
+        /* ========================================================
+           LÓGICA DE TIENDA Y NAVEGACIÓN KROM
+           ======================================================== */
         let cart = [];
 
         const cartModal = document.getElementById('cartModal');
@@ -1991,4 +2023,3 @@
     </script>
 </body>
 </html>
-```[cite: 1]
