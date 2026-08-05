@@ -739,16 +739,6 @@
             box-shadow: 0 10px 30px rgba(181, 164, 237, 0.08);
         }
 
-        .about-img {
-            width: 220px;
-            height: 220px;
-            object-fit: cover;
-            border-radius: 20px;
-            border: 3px solid var(--color-purple);
-            flex-shrink: 0;
-            box-shadow: 0 8px 20px rgba(181, 164, 237, 0.15);
-        }
-
         .about-content h3 { color: var(--color-rose); margin-bottom: 0.8rem; }
         .about-content p { color: var(--text-gray); line-height: 1.7; margin-bottom: 1.2rem; }
 
@@ -1222,7 +1212,6 @@
         @media (max-width: 1024px) {
             .footer-grid { grid-template-columns: 1fr 1fr; }
             .about-card { flex-direction: column; text-align: center; }
-            .about-img { width: 160px; height: 160px; }
         }
 
         @media (max-width: 768px) {
@@ -1260,6 +1249,12 @@
             <div class="search-container">
                 <i class="fa-solid fa-magnifying-glass search-icon"></i>
                 <input type="text" id="searchInput" class="search-input" placeholder="Buscar periféricos, rigs, personalizaciones..." onkeyup="filterProducts()">
+            </div>
+
+            <!-- Contador de visitas en tiempo real junto al buscador / fuera del botón de WhatsApp -->
+            <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(181, 164, 237, 0.08); border: 1px solid var(--border-glow); padding: 0.6rem 1rem; border-radius: 30px; font-size: 0.9rem; font-weight: 600;">
+                <i class="fa-solid fa-eye" style="color: var(--color-blue);"></i>
+                <span id="pageVisitCount">0</span>
             </div>
 
             <div class="nav-actions">
@@ -1431,11 +1426,16 @@
                 <h2 class="section-title">NOSOTROS</h2>
             </div>
 
-            <div class="about-card">
-                <img src="h1.jpg" alt="Equipo KROM" class="about-img">
+            <div class="about-card" style="display: flex; align-items: center; gap: 3rem;">
+                <!-- Video del lado izquierdo, tamaño equilibrado (ni muy pequeño ni muy grande) -->
+                <div style="width: 320px; max-width: 100%; border-radius: 20px; overflow: hidden; border: 3px solid var(--color-purple); flex-shrink: 0; box-shadow: 0 8px 20px rgba(181, 164, 237, 0.15);">
+                    <video src="chrome.mp4" autoplay loop muted playsinline style="width: 100%; height: auto; display: block;"></video>
+                </div>
+
                 <div class="about-content">
                     <h3>Pasión por el detalle y el rendimiento.</h3>
                     <p>En nuestra empresa nos especializamos en transformar tu hardware cotidiano en piezas únicas, dándoles vida a través del arte y estilos totalmente personalizados a tu gusto. Creemos que cada setup debe reflejar la personalidad de quien lo usa.</p>
+
                     <div class="about-highlights">
                         <div class="highlight-item"><i class="fa-solid fa-shield-halved"></i> Garantía Oficial</div>
                         <div class="highlight-item"><i class="fa-solid fa-truck-fast"></i> Envíos Rápidos</div>
@@ -1788,6 +1788,25 @@
 
     <script>
         /* ========================================================
+           CONTADOR DE VISITAS EN TIEMPO REAL (LOCALSTORAGE)
+           ======================================================== */
+        function initPageVisitCounter() {
+            let visits = localStorage.getItem('krom_page_visits');
+            if (visits === null) {
+                visits = 1250; // Valor inicial base
+            } else {
+                visits = parseInt(visits) + 1;
+            }
+            localStorage.setItem('krom_page_visits', visits);
+            
+            const visitElement = document.getElementById('pageVisitCount');
+            if (visitElement) {
+                visitElement.textContent = visits.toLocaleString();
+            }
+        }
+        initPageVisitCounter();
+
+        /* ========================================================
            LÓGICA RUEDA 3D (A1-A7 IMÁGENES, A8 COMO VIDEO)
            ======================================================== */
         const wheel = document.getElementById('wheel');
@@ -1802,7 +1821,6 @@
                 card.className = 'card';
                 card.dataset.index = i;
 
-                // La tarjeta 8 (índice 7) utiliza elemento video llamado a8.mp4
                 if (i === 7) {
                     const video = document.createElement('video');
                     video.src = `a${i + 1}.mp4`;
