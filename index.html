@@ -171,6 +171,7 @@
             position: relative;
             flex: 1;
             max-width: 500px;
+            margin: 0 auto; /* Buscador centrado horizontalmente */
         }
 
         .search-input {
@@ -1216,7 +1217,7 @@
 
         @media (max-width: 768px) {
             .main-header { flex-wrap: wrap; }
-            .search-container { order: 3; max-width: 100%; width: 100%; }
+            .search-container { order: 3; max-width: 100%; width: 100%; margin: 0; }
             .footer-grid { grid-template-columns: 1fr; }
             .newsletter-form { flex-direction: column; }
             .footer-bottom { flex-direction: column; text-align: center; }
@@ -1251,13 +1252,13 @@
                 <input type="text" id="searchInput" class="search-input" placeholder="Buscar periféricos, rigs, personalizaciones..." onkeyup="filterProducts()">
             </div>
 
-            <!-- Contador de visitas en tiempo real junto al buscador / fuera del botón de WhatsApp -->
-            <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(181, 164, 237, 0.08); border: 1px solid var(--border-glow); padding: 0.6rem 1rem; border-radius: 30px; font-size: 0.9rem; font-weight: 600;">
-                <i class="fa-solid fa-eye" style="color: var(--color-blue);"></i>
-                <span id="pageVisitCount">0</span>
-            </div>
-
             <div class="nav-actions">
+                <!-- Contador de visitas pegado a la par del botón de contacto -->
+                <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(181, 164, 237, 0.08); border: 1px solid var(--border-glow); padding: 0.6rem 1rem; border-radius: 30px; font-size: 0.9rem; font-weight: 600;">
+                    <i class="fa-solid fa-eye" style="color: var(--color-blue);"></i>
+                    <span id="pageVisitCount">0</span>
+                </div>
+
                 <a href="https://wa.me/50496610909?text=Hola,%20quiero%20más%20información" target="_blank" class="btn-whatsapp">
                     <i class="fa-brands fa-whatsapp"></i>
                     <span>Contacto</span>
