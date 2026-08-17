@@ -378,12 +378,47 @@ header#site-header.scrolled{
 /* ---------- 8. PERSONALIZADOR ---------- */
 .configurator{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:start;}
 .config-preview{position:sticky;top:110px;border-radius:var(--radius-lg);padding:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:440px;}
-.config-preview .stage{width:220px;height:220px;display:flex;align-items:center;justify-content:center;position:relative;}
-.config-preview .stage svg{width:100%;height:100%;transition:filter .5s var(--ease-premium),transform .6s var(--ease-premium);}
+.config-preview .stage{width:240px;height:240px;display:flex;align-items:center;justify-content:center;position:relative;}
 .config-preview .stage-label{margin-top:26px;font-family:var(--font-heading);font-size:.9rem;color:var(--text-dim);text-align:center;}
 .config-preview .stage-label b{display:block;color:var(--white);font-size:1.15rem;margin-bottom:4px;font-family:var(--font-display);}
-.config-glow{position:absolute;width:280px;height:280px;background:var(--grad-radial-glow);border-radius:50%;filter:blur(30px);animation:configPulse 3.6s ease-in-out infinite;}
+.config-glow{position:absolute;width:280px;height:280px;background:var(--grad-radial-glow);border-radius:50%;filter:blur(30px);animation:configPulse 3.6s ease-in-out infinite;transition:background 1.4s var(--ease-premium);}
 @keyframes configPulse{0%,100%{opacity:.4;transform:scale(1);}50%{opacity:.8;transform:scale(1.1);}}
+
+/* -- preview de personalización (imagen real + capas de efecto) -- */
+.preview-frame{
+  position:relative;width:210px;height:210px;border-radius:26px;overflow:hidden;z-index:1;
+  box-shadow:0 20px 50px -20px rgba(0,0,0,.6);
+}
+.preview-img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:filter .6s var(--ease-premium),transform .6s var(--ease-premium);
+  filter:saturate(1) brightness(1) contrast(1);
+}
+.preview-layer{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s var(--ease-premium),background .6s var(--ease-premium),background-position .6s var(--ease-premium);}
+.preview-color{mix-blend-mode:color;}
+.preview-style{mix-blend-mode:soft-light;}
+.preview-theme{mix-blend-mode:screen;}
+.preview-finish{mix-blend-mode:overlay;}
+.preview-ring{
+  position:absolute;inset:0;border-radius:26px;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
+  transition:box-shadow .6s var(--ease-premium);
+}
+@keyframes rgbSpin{
+  0%{filter:hue-rotate(0deg);}
+  100%{filter:hue-rotate(360deg);}
+}
+@keyframes sparklePan{
+  0%{background-position:-120% -120%;}
+  100%{background-position:220% 220%;}
+}
+@keyframes starTwinkle{
+  0%,100%{opacity:.55;}
+  50%{opacity:.95;}
+}
+.preview-theme.theme-rgb{animation:rgbSpin 3.5s linear infinite;}
+.preview-finish.finish-brillante,.preview-finish.finish-metalico{background-size:220% 220%;animation:sparklePan 2.6s linear infinite;}
+.preview-theme.theme-espacial{animation:starTwinkle 2.4s ease-in-out infinite;}
 
 .config-panel h4{font-family:var(--font-heading);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sky);margin:26px 0 14px;}
 .config-panel h4:first-child{margin-top:0;}
@@ -701,7 +736,7 @@ footer ul li a:hover{color:var(--white);padding-left:4px;}
       <a class="icon-btn" href="https://wa.me/50496610909?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" title="WhatsApp" aria-label="WhatsApp">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 21l1.65-4.95A9 9 0 1 1 8.9 19.1L3 21Z"/><path d="M8.5 9.5c0 4 3 7 7 7"/></svg>
       </a>
-      <a class="icon-btn" href="https://www.facebook.com/share/1Hsuqa7mGS/" target="_blank" title="Facebook" aria-label="Facebook">
+      <a class="icon-btn" href="http://facebook.com/kromhn" target="_blank" title="Facebook" aria-label="Facebook">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"/></svg>
       </a>
       <a class="icon-btn" href="https://www.instagram.com/kromhn?igsh=ZHhnNmhoc2JwZXZu" target="_blank" title="Instagram" aria-label="Instagram">
@@ -760,7 +795,7 @@ footer ul li a:hover{color:var(--white);padding-left:4px;}
 
   <div class="hero-social">
     <a class="icon-btn" href="https://wa.me/50496610909?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 21l1.65-4.95A9 9 0 1 1 8.9 19.1L3 21Z"/><path d="M8.5 9.5c0 4 3 7 7 7"/></svg></a>
-    <a class="icon-btn" href="https://www.facebook.com/share/1Hsuqa7mGS/" target="_blank" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"/></svg></a>
+    <a class="icon-btn" href="http://facebook.com/kromhn" target="_blank" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"/></svg></a>
     <a class="icon-btn" href="https://www.instagram.com/kromhn?igsh=ZHhnNmhoc2JwZXZu" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
   </div>
 
@@ -798,8 +833,17 @@ footer ul li a:hover{color:var(--white);padding-left:4px;}
 
   <div class="configurator">
     <div class="config-preview glass reveal-left">
-      <div class="config-glow"></div>
-      <div class="stage"><svg id="configSvg" viewBox="0 0 100 100" fill="none" stroke="url(#krom-grad)" stroke-width="2.2"></svg></div>
+      <div class="config-glow" id="configGlow"></div>
+      <div class="stage">
+        <div class="preview-frame" id="previewFrame">
+          <img id="configImg" class="preview-img" src="C1.png" alt="Vista previa del producto personalizado">
+          <div class="preview-layer preview-color" id="ovColor"></div>
+          <div class="preview-layer preview-style" id="ovStyle"></div>
+          <div class="preview-layer preview-theme" id="ovTheme"></div>
+          <div class="preview-layer preview-finish" id="ovFinish"></div>
+          <div class="preview-ring" id="previewRing"></div>
+        </div>
+      </div>
       <div class="stage-label"><b id="configDeviceLabel">Teclado</b><span id="configOptionsLabel">Rosa · Minimalista · RGB · Mate</span></div>
     </div>
 
@@ -824,6 +868,7 @@ footer ul li a:hover{color:var(--white);padding-left:4px;}
         <b id="configPrice">L 450.00</b>
       </div>
       <button class="btn btn-primary" style="margin-top:20px;width:100%" id="addConfigCart">Añadir configuración al carrito</button>
+      <button class="btn btn-ghost" style="margin-top:12px;width:100%" id="resetConfig">Restablecer Diseño</button>
     </div>
   </div>
 </section>
@@ -938,7 +983,7 @@ footer ul li a:hover{color:var(--white);padding-left:4px;}
       <p>Transformamos tu hardware cotidiano en piezas únicas a través del arte y la personalización total.</p>
       <div class="footer-social">
         <a class="icon-btn" href="https://wa.me/50496610909?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 21l1.65-4.95A9 9 0 1 1 8.9 19.1L3 21Z"/><path d="M8.5 9.5c0 4 3 7 7 7"/></svg></a>
-        <a class="icon-btn" href="https://www.facebook.com/share/1Hsuqa7mGS/" target="_blank" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"/></svg></a>
+        <a class="icon-btn" href="http://facebook.com/kromhn" target="_blank" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"/></svg></a>
         <a class="icon-btn" href="https://www.instagram.com/kromhn?igsh=ZHhnNmhoc2JwZXZu" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
       </div>
     </div>
@@ -1128,29 +1173,57 @@ const FAQS = [
 ];
 
 const CONFIG_DEVICES = [
-  { id:"teclado", label:"Teclado", icon:"keyboard", base:450 },
-  { id:"mouse", label:"Mouse", icon:"mouse", base:320 },
-  { id:"audifonos", label:"Audífonos", icon:"headphones", base:520 },
-  { id:"monitor", label:"Monitor", icon:"monitor", base:900 },
+  { id:"teclado", label:"Teclado", icon:"keyboard", img:"C1.png", base:450 },
+  { id:"mouse", label:"Mouse", icon:"mouse", img:"C2.png", base:320 },
+  { id:"audifonos", label:"Audífonos", icon:"headphones", img:"C3.png", base:520 },
+  { id:"monitor", label:"Monitor", icon:"monitor", img:"C4.png", base:900 },
 ];
 const CONFIG_COLORS = [
   { id:"rosa", label:"Rosa", hex:"#F6C7D8" },
-  { id:"morado", label:"Morado", hex:"#C8B6FF" },
-  { id:"azul", label:"Azul", hex:"#A5D8FF" },
-  { id:"negro", label:"Negro", hex:"#3a3a3a" },
-  { id:"blanco", label:"Blanco", hex:"#f0f0f0" },
+  { id:"azul-claro", label:"Azul Claro", hex:"#BFE3FF" },
+  { id:"celeste", label:"Celeste", hex:"#6EC6E8" },
+  { id:"azul-oscuro", label:"Azul Oscuro", hex:"#1B3A6B" },
+  { id:"blanco", label:"Blanco", hex:"#F5F6FA" },
 ];
 const CONFIG_STYLES = ["Minimalista","Gamer","Anime","Futurista","Elegante"];
 const CONFIG_THEMES = ["RGB","K-Pop","Cyberpunk","Espacial","Tecnológica"];
 const CONFIG_FINISHES = ["Mate","Brillante","Metálico","Neón"];
 const FINISH_EXTRA = { "Mate":0, "Brillante":60, "Metálico":120, "Neón":150 };
 
+/* Efectos visuales por Estilo: se aplican como filtro sobre la imagen + capa de color */
+const STYLE_FX = {
+  "Minimalista": { filter:"saturate(.85) contrast(1.03) brightness(1.02)", layer:"linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,0) 60%)", opacity:.5 },
+  "Gamer":       { filter:"saturate(1.35) contrast(1.15) brightness(1.02)", layer:"conic-gradient(from 0deg, #ff5c8a, #4CC9F0, #C8B6FF, #ff5c8a)", opacity:.32 },
+  "Anime":       { filter:"saturate(1.5) contrast(1.2) brightness(1.05)", layer:"linear-gradient(135deg, #ff8fd0, #7ec8ff 45%, #ffe38f 100%)", opacity:.34 },
+  "Futurista":   { filter:"saturate(1.2) contrast(1.18) brightness(1.03) hue-rotate(-8deg)", layer:"linear-gradient(160deg, #4CC9F0, transparent 55%, #C8B6FF)", opacity:.38 },
+  "Elegante":    { filter:"saturate(.65) contrast(1.12) brightness(.98)", layer:"linear-gradient(160deg, rgba(255,224,168,.55), rgba(20,20,30,.35) 70%)", opacity:.42 },
+};
+
+/* Efectos visuales por Temática: capa adicional independiente del estilo */
+const THEME_FX = {
+  "RGB":         { className:"theme-rgb", layer:"conic-gradient(from 0deg, #ff003c, #ffee00, #00ff85, #00d0ff, #7a00ff, #ff003c)", opacity:.4 },
+  "K-Pop":       { className:"theme-kpop", layer:"linear-gradient(120deg, #ffb3d9, #c8b6ff 50%, #a5d8ff)", opacity:.38 },
+  "Cyberpunk":   { className:"theme-cyberpunk", layer:"linear-gradient(135deg, #ff2bd6, #6a00ff 45%, #00e5ff)", opacity:.42 },
+  "Espacial":    { className:"theme-espacial", layer:"radial-gradient(circle at 20% 30%, rgba(255,255,255,.9) 0 2px, transparent 3px), radial-gradient(circle at 70% 60%, rgba(255,255,255,.8) 0 2px, transparent 3px), radial-gradient(circle at 45% 80%, rgba(255,255,255,.7) 0 1.5px, transparent 2.5px), radial-gradient(circle at 85% 20%, rgba(255,255,255,.85) 0 1.5px, transparent 2.5px), linear-gradient(160deg, #1b0e3d, #3a1c71 60%, #0a1e4a)", opacity:.5 },
+  "Tecnológica": { className:"theme-tech", layer:"repeating-linear-gradient(0deg, rgba(76,201,240,.5) 0 1px, transparent 1px 14px), repeating-linear-gradient(90deg, rgba(76,201,240,.5) 0 1px, transparent 1px 14px)", opacity:.28 },
+};
+
+/* Efectos visuales por Acabado: textura final sobre todas las capas */
+const FINISH_FX = {
+  "Mate":      { className:"finish-mate", filterExtra:"saturate(.92) contrast(.97)", layer:"linear-gradient(180deg, rgba(255,255,255,.04), rgba(0,0,0,.06))", opacity:.5, ring:"inset 0 0 0 1px rgba(255,255,255,.06)" },
+  "Brillante": { className:"finish-brillante", filterExtra:"contrast(1.1) brightness(1.04)", layer:"linear-gradient(115deg, transparent 30%, rgba(255,255,255,.85) 48%, transparent 62%)", opacity:.55, ring:"inset 0 0 0 1px rgba(255,255,255,.25), 0 0 24px -6px rgba(255,255,255,.5)" },
+  "Metálico":  { className:"finish-metalico", filterExtra:"saturate(.55) contrast(1.15) brightness(1.06)", layer:"linear-gradient(115deg, #7a7a82 0%, #f2f2f5 35%, #8a8a92 55%, #f2f2f5 75%, #7a7a82 100%)", opacity:.4, ring:"inset 0 0 0 1px rgba(255,255,255,.35)" },
+  "Neón":      { className:"finish-neon", filterExtra:"saturate(1.4) contrast(1.15) brightness(1.08)", layer:"", opacity:0, ring:"neon" },
+};
+
+const DEFAULT_CONFIG = { device:"teclado", color:"rosa", style:"Minimalista", theme:"RGB", finish:"Mate" };
+
 /* ---------------- ESTADO GLOBAL ---------------- */
 const state = {
   cart: JSON.parse(localStorage.getItem('krom_cart') || '[]'),
   favorites: JSON.parse(localStorage.getItem('krom_favs') || '[]'),
   reviews: JSON.parse(localStorage.getItem('krom_reviews') || 'null'),
-  config: { device:"teclado", color:"rosa", style:"Minimalista", theme:"RGB", finish:"Mate" },
+  config: { ...DEFAULT_CONFIG },
   wheelIndex: 0,
   starValue: 5,
 };
@@ -1583,10 +1656,47 @@ function renderConfigurator(){
 function updateConfigPreview(){
   const device = CONFIG_DEVICES.find(d=>d.id===state.config.device);
   const color = CONFIG_COLORS.find(c=>c.id===state.config.color);
-  const svgEl = document.getElementById('configSvg');
-  svgEl.innerHTML = ICONS[device.icon];
-  svgEl.style.stroke = color.hex;
-  svgEl.style.filter = `drop-shadow(0 0 18px ${color.hex}99)`;
+  const styleFx = STYLE_FX[state.config.style];
+  const themeFx = THEME_FX[state.config.theme];
+  const finishFx = FINISH_FX[state.config.finish];
+
+  /* Imagen base del dispositivo (C1-C4) */
+  const imgEl = document.getElementById('configImg');
+  if(!imgEl.src.endsWith(device.img)) imgEl.src = device.img;
+  imgEl.alt = `Vista previa de ${device.label} personalizado`;
+  imgEl.style.filter = `${styleFx.filter} ${finishFx.filterExtra}`;
+
+  /* Capa de color: tiñe la imagen manteniendo su forma original */
+  const ovColor = document.getElementById('ovColor');
+  ovColor.style.background = color.hex;
+  ovColor.style.opacity = .82;
+
+  /* Capa de estilo (Minimalista / Gamer / Anime / Futurista / Elegante) */
+  const ovStyle = document.getElementById('ovStyle');
+  ovStyle.style.background = styleFx.layer;
+  ovStyle.style.opacity = styleFx.opacity;
+
+  /* Capa de temática (RGB / K-Pop / Cyberpunk / Espacial / Tecnológica) */
+  const ovTheme = document.getElementById('ovTheme');
+  ovTheme.className = 'preview-layer preview-theme ' + themeFx.className;
+  ovTheme.style.background = themeFx.layer;
+  ovTheme.style.opacity = themeFx.opacity;
+
+  /* Capa de acabado (Mate / Brillante / Metálico / Neón) */
+  const ovFinish = document.getElementById('ovFinish');
+  ovFinish.className = 'preview-layer preview-finish ' + finishFx.className;
+  ovFinish.style.background = finishFx.layer;
+  ovFinish.style.opacity = finishFx.opacity;
+
+  /* Anillo/brillo exterior: reacciona al acabado y al color elegido */
+  const ring = document.getElementById('previewRing');
+  ring.style.boxShadow = finishFx.ring === 'neon'
+    ? `inset 0 0 0 2px ${color.hex}, 0 0 26px 4px ${color.hex}bb, 0 0 46px 10px ${color.hex}66`
+    : finishFx.ring;
+
+  const glow = document.getElementById('configGlow');
+  glow.style.background = `radial-gradient(circle, ${color.hex}55, transparent 70%)`;
+
   document.getElementById('configDeviceLabel').textContent = device.label;
   document.getElementById('configOptionsLabel').textContent = `${color.label} · ${state.config.style} · ${state.config.theme} · ${state.config.finish}`;
   const price = device.base + FINISH_EXTRA[state.config.finish];
@@ -1605,6 +1715,11 @@ document.getElementById('addConfigCart').addEventListener('click', ()=>{
   state.cart.push({ id:'custom-'+Date.now(), name:device.label+' Personalizado', icon:device.icon, price, qty:1, custom:label });
   saveState(); renderCart();
   showToast('Configuración añadida', device.label+' personalizado en el carrito');
+});
+document.getElementById('resetConfig').addEventListener('click', ()=>{
+  state.config = { ...DEFAULT_CONFIG };
+  renderConfigurator();
+  showToast('Diseño restablecido', 'Se restauraron los valores predeterminados');
 });
 renderConfigurator();
 
